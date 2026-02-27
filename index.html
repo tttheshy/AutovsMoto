@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Autos vs Motos </title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="container fade-in">
+    <header class="header">
+      <h1>Clasificador Autos vs Motos</h1>
+      <p class="subtitle">Teachable Machine + TF.js (local)</p>
+    </header>
+
+    <section class="card upload-card lift">
+      <div class="uploader">
+        <label for="fileInput" class="btn">Subir imagen</label>
+        <input type="file" id="fileInput" accept="image/*" hidden />
+        <button id="camStart" class="btn ghost">Usar cámara</button>
+        <button id="camStop" class="btn ghost" style="display:none;">Detener</button>
+        <span id="status">Cargando modelo…</span>
+      </div>
+
+      <div class="preview-wrap">
+        <div id="emptyState" class="empty">
+          <div class="dot-pulse"></div>
+          <p>Sin imagen. Sube una foto o usa la cámara.</p>
+        </div>
+        <img id="preview" alt="preview" style="display:none;" />
+        <video id="video" autoplay playsinline style="display:none;"></video>
+        <canvas id="canvas" width="640" height="360" style="display:none;"></canvas>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card lift">
+        <h2>Probabilidades por clase</h2>
+        <div id="probs" class="probs-list"></div>
+      </div>
+
+      <div class="card lift">
+        <h2>Métricas</h2>
+        <div class="metrics">
+          <div class="metric"><span>Predicción top-1:</span><strong id="m-top1">—</strong></div>
+          <div class="metric"><span>Confianza top-1:</span><strong id="m-top1p">—</strong></div>
+          <div class="metric"><span>Top-2:</span><strong id="m-top2">—</strong></div>
+          <div class="metric"><span>Margen (top1 − top2):</span><strong id="m-margin">—</strong></div>
+          <div class="metric"><span>Entropía (bits):</span><strong id="m-entropy">—</strong></div>
+          <div class="metric"><span>Tiempo de inferencia:</span><strong id="m-latency">—</strong></div>
+          <div class="metric"><span>Tamaño de imagen:</span><strong id="m-size">—</strong></div>
+          <div class="metric"><span>FPS (cámara):</span><strong id="m-fps">—</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>Demo local – sirve con Live Server</small>
+    </footer>
+  </main>
+
+  <!-- libs -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.14.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+
+  <!-- app -->
+  <script src="./script.js"></script>
+
+  <div id="loadingOverlay" class="loading-overlay" style="display:none;">
+    <div class="loading-card">
+      <div class="spinner"></div>
+      <p>Analizando…</p>
+    </div>
+  </div>
+</body>
+</html>
